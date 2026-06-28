@@ -1,0 +1,12 @@
+#Virtual ENV
+env/
+ENV/
+venv/
+
+#SQLITE
+*.sqlite3
+database_name.sqlite3
+
+#Cache python
+__pycache__/
+*.pyc

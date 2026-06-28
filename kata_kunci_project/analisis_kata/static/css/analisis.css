@@ -1,0 +1,351 @@
+/* Global Styling */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Open Sans', sans-serif;
+    color: #E0E0E0; /* Text color */
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+html {
+    overflow: hidden; /* Hilangkan scrollbar default */
+    overflow-y: scroll; /* Masih bisa scroll secara vertikal */
+    scrollbar-width: none; /* Hilangkan scrollbar di Firefox */
+    -ms-overflow-style: none; /* Hilangkan scrollbar di IE dan Edge lama */
+}
+
+html::-webkit-scrollbar {
+    display: none; /* Hilangkan scrollbar di Chrome, Safari, dan Edge baru */
+}
+
+/* Background Styling */
+html {
+    background: linear-gradient(45deg, #1f1f3d, #4a90e2, #ff0066, #00c2ff);
+    background-size: 400% 400%;
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Animation for Background */
+@keyframes spaceBackground {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+/* Main Content Styling */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px;
+    background-color: transparent; /* Biarkan elemen utama tanpa warna solid */
+    animation: fadeIn 1s ease-out;
+    position: relative;
+    z-index: 2; /* Di atas lapisan overlay */
+}
+
+/* Hasil Analisis Overlay */
+.result-overlay {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(42, 42, 42, 0.7); /* Lapisan transparansi saat hasil muncul */
+    z-index: 3; /* Di atas konten utama */
+    display: none; /* Secara default tidak muncul */
+    transition: opacity 0.5s ease;
+}
+
+/* Tampilkan overlay saat ada hasil */
+.result-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Container */
+.container1, .container {
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+/* Card Styling */
+.card1, .card2, .card3 {
+    background-color: rgb(73, 73, 73); /* Transparansi elemen */
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    animation: slideUp 0.8s ease-out;
+    z-index: 4; /* Pastikan konten utama tetap terlihat */
+}
+
+/* Slide Up Animation */
+@keyframes slideUp {
+    0% {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Card Titles */
+.card1 h1, .card2 h2, .card3 h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #FFFFFF; /* Blue accent color */
+}
+
+/* Form Styling */
+.card1 form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Textarea Styling */
+.card1 textarea {
+    width: 100%;
+    max-width: 800px;
+    height: 200px;
+    padding: 15px;
+    font-size: 18px;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    background-color: #1F1F1F;
+    color: #E0E0E0;
+    resize: none;
+    transition: all 0.3s ease;
+}
+
+.card1 textarea:focus {
+    outline: none;
+    border: 2px solid #A0A0A0;
+    box-shadow: 0 0 8px #A0A0A0;
+}
+
+textarea {
+    overflow: hidden; /* Hilangkan scrollbar default */
+    overflow-y: scroll; /* Masih bisa scroll secara vertikal */
+    scrollbar-width: none; /* Hilangkan scrollbar di Firefox */
+    -ms-overflow-style: none; /* Hilangkan scrollbar di IE dan Edge lama */
+}
+
+textarea::-webkit-scrollbar {
+    display: none; /* Hilangkan scrollbar di Chrome, Safari, dan Edge baru */
+}
+
+/* Button Styling */
+.card1 button {
+    padding: 12px 24px;
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.card1 button:hover {
+    transform: scale(1.1);
+}
+
+.card1 button:active {
+    transform: scale(1.05);
+}
+
+/* Table Styling */
+.table-container {
+    overflow-y: auto;
+    max-height: 400px;
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgba(42, 42, 42, 0.9); /* Transparan */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.table-container {
+    overflow: hidden; /* Hilangkan scrollbar default */
+    overflow-y: scroll; /* Masih bisa scroll secara vertikal */
+    scrollbar-width: none; /* Hilangkan scrollbar di Firefox */
+    -ms-overflow-style: none; /* Hilangkan scrollbar di IE dan Edge lama */
+}
+
+.table-container::-webkit-scrollbar {
+    display: none; /* Hilangkan scrollbar di Chrome, Safari, dan Edge baru */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #E0E0E0;
+    border: 2px solid #4A90E2;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 2px solid #4A90E2;
+}
+
+th {
+    background-color: #444444;
+    color: #4A90E2;
+}
+
+/* Delete History Button */
+.btn .button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn form button {
+    padding: 12px 24px;
+    background-color: #D9534F;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.btn form button:hover {
+    transform: scale(1.1);
+}
+
+.result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(42, 42, 42, 0.9);
+    display: none;
+    z-index: 10;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+.result-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Efek blur untuk konten utama */
+.main-content.blur {
+    -webkit-filter: blur(5px);
+    -moz-filter: blur(5px);
+    -ms-filter: blur(5px);
+    filter: blur(5px);
+    transition: filter 0.5s ease;
+    z-index: -1;
+}
+
+/* Styling untuk Sidebar */
+.sidebar {
+    position: fixed;
+    top: 40px;
+    left: -150px; /* Sidebar tersembunyi pada awalnya */
+    width: 144px;
+    height: auto;
+    background-color: #333;
+    transition: left 0.5s ease-out; /* Transisi yang lebih halus */
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Menampilkan sidebar ketika kelas 'open' ditambahkan */
+.sidebar.open {
+    left: 0; /* Sidebar terbuka */
+}
+
+/* Styling untuk konten di dalam sidebar */
+.sidebar .sidebar-content {
+    color: white;
+    outline: none;
+    border: 2px solid #4A90E2;
+    box-shadow: 0 0 8px #4A90E2;
+    font-size: 16px;
+    padding: 20px;
+    text-align: center;
+}
+
+.sidebar-content a { 
+    color: #FFFFFF;  /* Warna teks normal */
+    text-decoration : none;  /* Menghapus garis bawah default */
+    padding: 15px;
+    font-size: 18px;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transisi efek hover */
+}
+
+/* Efek hover pada item menu */
+.sidebar-content a:hover {
+    color: #4A90E2;
+}
+
+/* Tombol untuk membuka/tutup sidebar */
+.toggle-btn {
+    position: fixed;
+    top: 49px;
+    left: 20px; /* Posisi awal tombol */
+    width: 42px;
+    height: 42px;
+    font-size: 32px;
+    color: #FFFFFF;
+    text-shadow: 0 0 5px #4A90E2, 0 0 10px #4A90E2, 0 0 15px #4A90E2;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: left 0.3s ease, color 0.3s ease, text-shadow 0.3s ease; /* Transisi halus */
+    z-index: 101; /* Supaya tombol selalu di atas */
+}
+
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .container1, .container {
+        max-width: 90%;
+    }
+    .card1 h1 {
+        font-size: 24px;
+    }
+    .card1 textarea {
+        font-size: 16px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card1 h1 {
+        font-size: 20px;
+    }
+    .card1 button {
+        padding: 8px 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        padding: 40px 60px;
+    }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Analisis Kata & Sentimen Ulasan</title>
+		{% load static %}
+		<link rel="stylesheet" href="{% static 'css/analisis.css' %}">
+	</head>
+	<body>
+		<div class="result-overlay" id="resultOverlay"></div> <!-- Overlay -->
+		<main class="main-content">
+			<div class="container1">
+				<div class="card1"> <!-- Form untuk Input Deskripsi -->
+					<h1>Analisis Kata Kunci & Analisis Sentimen Ulasan</h1>
+					<form method="POST">
+						{% csrf_token %}
+						<textarea name="deskripsi" rows="5" placeholder="Masukkan teks disini." required>{{ deskripsi_input }}</textarea>
+						<br><br>
+						<button type="submit" class="analyze-button">Analisis</button>
+					</form>
+				</div>
+			</div>
+
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-content">
+                    <a href="{% url 'about_html' %}"> About </a>
+                </div>
+            </div>
+            <!-- Tombol untuk membuka/tutup Sidebar dengan tanda "=" -->
+            <button class="toggle-btn" id="toggleSidebar">></button>
+        
+            <!-- Hasil Analisis Kata Kunci -->
+			<div class="container">
+				{% if combined_data %}
+					<div class="card2">
+						<h2>Hasil Analisis Kata Kunci</h2>
+						<div class="table-container">
+							<table>
+								<thead>
+									<tr>
+										<th>Kata Kunci</th>
+										<th>Frekuensi</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for item in combined_data %}
+									<tr>
+										<td class="highlightable" data-word="{{ item.name }}">{{ item.name }}</td>
+										<td>{{ item.frequency }}</td>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				{% endif %}
+
+				<!-- Hasil Analisis Sentimen Ulasan -->
+				{% if sentiment_data %}
+					<div class="card3">
+						<h2>Hasil Analisis Sentimen Ulasan</h2>
+						<div class="table-container">
+							<table>
+								<thead>
+									<tr>
+										<th>Ulasan</th>
+										<th>Sentimen</th>
+									</tr>
+								</thead>
+								<tbody>
+									{% for review in sentiment_data %}
+									<tr>
+										<td>{{ review.text }}</td>
+										<td>{{ review.sentiment }}</td>
+									</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				{% endif %}
+			</div>
+			<div class="btn">
+				<!-- Tombol Hapus Histori -->
+				{% if combined_data %}
+					<div class="button-container">
+						<form action="{% url 'hapus_histori' %}" method="POST">
+							{% csrf_token %}
+							<button type="submit">Hapus Histori</button>
+						</form>
+					</div>
+				{% endif %}
+			</div>
+		</main>
+		<script>
+			// Menampilkan overlay dan blur konten utama saat halaman pertama kali dimuat
+			document.addEventListener('DOMContentLoaded', () => {
+				const overlay = document.getElementById('resultOverlay');
+				const mainContent = document.getElementById('mainContent');
+				
+				// Menambahkan overlay aktif dan blur pada konten utama
+				overlay.classList.add('active');
+				mainContent.classList.add('blur');
+			});
+
+			// Tampilkan overlay saat analisis dimulai
+			document.getElementById('analysisForm').addEventListener('submit', (e) => {
+				const overlay = document.getElementById('resultOverlay');
+				overlay.classList.add('active');
+				
+				// Menambahkan blur saat analisis dimulai
+				const mainContent = document.getElementById('mainContent');
+				mainContent.classList.add('blur');
+			});
+		</script>
+        <script>
+            // Menangani buka/tutup sidebar
+            document.getElementById('toggleSidebar').addEventListener('click', () => {
+                const sidebar = document.getElementById('sidebar');
+                const toggleBtn = document.getElementById('toggleSidebar');
+                
+                // Toggle class 'open' pada sidebar untuk buka/tutup
+                sidebar.classList.toggle('open');
+
+                // Jika sidebar terbuka, pergeseran tombol mengikuti
+                if (sidebar.classList.contains('open')) {
+                    toggleBtn.style.left = '164px'; // Geser tombol setelah sidebar terbuka
+                } else {
+                    toggleBtn.style.left = '20px'; // Reset posisi tombol
+                }
+            });
+        </script>
+	</body>
+</html>

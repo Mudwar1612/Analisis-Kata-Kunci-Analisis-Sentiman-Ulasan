@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Analisis Kata & Sentimen Ulasan</title>
+		{% load static %}
+		<link rel="stylesheet" href="{% static 'css/about.css' %}">
+	</head>
+	<body>
+		<div class="result-overlay" id="resultOverlay"></div> <!-- Overlay -->
+		<main class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-content">
+                    <a href="{% url 'index_html' %}"> Analisis </a>
+                </div>
+            </div>
+            <!-- Tombol untuk membuka/tutup Sidebar dengan tanda "=" -->
+            <button class="toggle-btn" id="toggleSidebar">></button>
+		
+            <!-- Konten utama: Profil Diri -->
+            <div class="card1">
+                <h1>Nama: Muhammad Idwar Tsani</h1>
+                <p>NIM  : 352301011</p>
+                <p>Prodi: Sistem Informasi</p>
+            </div>
+        </main>
+		<script>
+			// Menampilkan overlay dan blur konten utama saat halaman pertama kali dimuat
+			document.addEventListener('DOMContentLoaded', () => {
+				const overlay = document.getElementById('resultOverlay');
+				const mainContent = document.getElementById('mainContent');
+				
+				// Menambahkan overlay aktif dan blur pada konten utama
+				overlay.classList.add('active');
+				mainContent.classList.add('blur');
+			});
+        </script>
+        <script>
+            // Menangani buka/tutup sidebar
+            document.getElementById('toggleSidebar').addEventListener('click', () => {
+                const sidebar = document.getElementById('sidebar');
+                const toggleBtn = document.getElementById('toggleSidebar');
+                
+                // Toggle class 'open' pada sidebar untuk buka/tutup
+                sidebar.classList.toggle('open');
+
+                // Jika sidebar terbuka, pergeseran tombol mengikuti
+                if (sidebar.classList.contains('open')) {
+                    toggleBtn.style.left = '164px'; // Geser tombol setelah sidebar terbuka
+                } else {
+                    toggleBtn.style.left = '20px'; // Reset posisi tombol
+                }
+            });
+        </script>
+        <script>
+            // Fungsi untuk card1 menghindari kursor
+            const card1 = document.querySelector('.card1');
+            document.addEventListener('mousemove', (event) => {
+                const card1Rect = card1.getBoundingClientRect();
+                const card1CenterX = card1Rect.left + card1Rect.width / 2;
+                const card1CenterY = card1Rect.top + card1Rect.height / 2;
+        
+                const deltaX1 = event.clientX - card1CenterX;
+                const deltaY1 = event.clientY - card1CenterY;
+                const distance1 = Math.sqrt(deltaX1 * deltaX1 + deltaY1 * deltaY1);
+        
+                const safeDistance1 = 15000000;
+                const moveFactor1 = Math.min(300000, distance1 / 3);
+        
+                if (distance1 < safeDistance1) {
+                    let moveX1 = -deltaX1 / distance1 * moveFactor1;
+                    let moveY1 = -deltaY1 / distance1 * moveFactor1;
+        
+                    card1.style.transform = `translate(${moveX1}px, ${moveY1}px)`;
+                } else {
+                    card1.style.transform = `translate(0, 0)`;
+                }
+            });
+        
+            // Fungsi untuk card2 menghindari kursor
+            const card2 = document.querySelector('.card2');
+            document.addEventListener('mousemove', (event) => {
+                const card2Rect = card2.getBoundingClientRect();
+                const card2CenterX = card2Rect.left + card2Rect.width / 2;
+                const card2CenterY = card2Rect.top + card2Rect.height / 2;
+        
+                const deltaX2 = event.clientX - card2CenterX;
+                const deltaY2 = event.clientY - card2CenterY;
+                const distance2 = Math.sqrt(deltaX2 * deltaX2 + deltaY2 * deltaY2);
+        
+                const safeDistance2 = 15000000;
+                const moveFactor2 = Math.min(300000, distance2 / 3);
+        
+                if (distance2 < safeDistance2) {
+                    let moveX2 = -deltaX2 / distance2 * moveFactor2;
+                    let moveY2 = -deltaY2 / distance2 * moveFactor2;
+        
+                    card2.style.transform = `translate(${moveX2}px, ${moveY2}px)`;
+                } else {
+                    card2.style.transform = `translate(0, 0)`;
+                }
+            });
+        </script>        
+	</body>
+</html>
